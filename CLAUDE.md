@@ -19,6 +19,7 @@ Precision is that of the subject: areas of tens of kilometres, levels uncertain 
 ## Working
 
 - The author decides what the program does, its dependencies, the commits and the pushes.
+- A suggestion for later goes in an issue on GitHub, in English: what was seen, the idea, what is to settle first.
 - A change of method updates `docs/METHOD.md` in the same commit.
 - Before saying "done": `cargo fmt --all --check`, `cargo clippy --all-targets --all-features -- -D warnings`,
   `cargo test --all`. Say what was not run.

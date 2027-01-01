@@ -74,3 +74,5 @@ their yes**, given for this version: `gh release edit <tag> --draft=false`, whic
 the files can be downloaded and that the tag is on the right commit.
 
 A published version is never replaced nor its tag moved: a mistake is corrected by a new version.
+
+Then delete the folders of the trials of step 8, on both computers, without asking: they hold only what was downloaded for it.
