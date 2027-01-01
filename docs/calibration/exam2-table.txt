@@ -1,0 +1,58 @@
+31595 passes; without a value: 0
+== airport, phase
+  CDG approach                   569  published -4.3 (size 4.3)  calibrated -0.7 (size 1.3)  energy -4.1 -> -0.5
+  CDG departure                 1950  published -4.6 (size 4.7)  calibrated -0.8 (size 1.5)  energy -4.3 -> -0.5
+  MSP approach                  6166  published -2.5 (size 2.5)  calibrated +0.3 (size 1.6)  energy -2.4 -> +0.4
+  MSP departure                 5094  published -3.5 (size 3.6)  calibrated -0.5 (size 1.6)  energy -3.8 -> -0.9
+  ORD approach                 12235  published -1.8 (size 2.4)  calibrated +1.2 (size 2.0)  energy -2.4 -> +0.6
+  ORD departure                 5581  published -2.6 (size 3.6)  calibrated +0.1 (size 1.9)  energy -3.3 -> -0.5
+== airport
+  CDG                           2519  published -4.6 (size 4.6)  calibrated -0.8 (size 1.5)  energy -4.3 -> -0.5
+  MSP                          11260  published -2.9 (size 3.0)  calibrated -0.1 (size 1.6)  energy -3.1 -> -0.1
+  ORD                          17816  published -2.0 (size 2.7)  calibrated +0.9 (size 2.0)  energy -2.7 -> +0.3
+CDG a day and phase: published middle 4.44 worst -5.9; calibrated middle 0.73 worst -1.9
+MSP a day and phase: published middle 3.09 worst -4.2; calibrated middle 0.72 worst +1.5
+ORD a day and phase: published middle 2.19 worst -3.7; calibrated middle 0.82 worst +1.8
+CHICAGO
+17816 passes; without a value: 0
+== airport, phase
+  ORD approach                 12235  published -1.8 (size 2.4)  calibrated +1.2 (size 2.0)  energy -2.4 -> +0.6
+  ORD departure                 5581  published -2.6 (size 3.6)  calibrated +0.1 (size 1.9)  energy -3.3 -> -0.5
+== airport
+  ORD                          17816  published -2.0 (size 2.7)  calibrated +0.9 (size 2.0)  energy -2.7 -> +0.3
+ORD a day and phase: published middle 2.19 worst -3.7; calibrated middle 0.82 worst +1.8
+== aircraft, phase
+  737700 approach                357  published -1.2 (size 2.2)  calibrated +2.1 (size 2.8)  energy -1.9 -> +1.4
+  737700 departure               143  published -2.8 (size 3.7)  calibrated +0.2 (size 1.8)  energy -3.6 -> -0.6
+  737800 approach               2779  published -1.9 (size 2.3)  calibrated +1.0 (size 1.8)  energy -2.3 -> +0.6
+  737800 departure              1453  published -1.8 (size 2.7)  calibrated +0.2 (size 1.6)  energy -2.8 -> -0.8
+  7378MAX approach               505  published -1.9 (size 2.3)  calibrated +0.5 (size 1.5)  energy -2.6 -> -0.2
+  7378MAX departure               56  published -2.5 (size 3.0)  calibrated +0.1 (size 1.2)  energy -3.6 -> -1.0
+  747400 approach                328  published -2.7 (size 2.9)  calibrated +0.5 (size 1.6)  energy -2.8 -> +0.4
+  747400 departure               351  published -3.4 (size 4.5)  calibrated -0.3 (size 2.5)  energy -3.8 -> -0.7
+  7478 approach                  105  published -2.1 (size 2.2)  calibrated +1.1 (size 1.5)  energy -2.4 -> +0.8
+  7478 departure                 117  published -1.5 (size 2.3)  calibrated +1.6 (size 2.0)  energy -2.5 -> +0.6
+  757300 departure                57  published -1.5 (size 2.2)  calibrated +1.0 (size 1.9)  energy -1.4 -> +1.1
+  757RR approach                  64  published -0.5 (size 1.8)  calibrated +1.0 (size 2.0)  energy -0.7 -> +0.8
+  767300 approach                179  published -1.1 (size 1.8)  calibrated +0.1 (size 1.4)  energy -3.4 -> -2.2
+  767300 departure                45  published -1.5 (size 2.7)  calibrated -2.5 (size 3.3)  energy -2.9 -> -3.9
+  7773ER approach                417  published -2.3 (size 2.6)  calibrated -0.2 (size 1.4)  energy -2.2 -> -0.1
+  7773ER departure               657  published -2.3 (size 3.6)  calibrated +0.5 (size 2.4)  energy -3.0 -> -0.2
+  7878R approach                 398  published -0.7 (size 1.5)  calibrated +2.0 (size 2.3)  energy -1.4 -> +1.3
+  7878R departure                296  published -1.5 (size 2.4)  calibrated +1.1 (size 2.0)  energy -2.4 -> +0.2
+  A319-131 approach              589  published -2.1 (size 2.6)  calibrated +1.7 (size 2.3)  energy -2.2 -> +1.6
+  A319-131 departure             218  published -4.3 (size 4.6)  calibrated +0.5 (size 1.8)  energy -4.3 -> +0.5
+  A320-232 approach              329  published -1.5 (size 2.1)  calibrated +1.0 (size 2.0)  energy -1.7 -> +0.8
+  A320-232 departure             155  published -5.1 (size 5.4)  calibrated +0.1 (size 2.5)  energy -5.4 -> -0.2
+  A321-232 approach             1366  published -2.0 (size 2.6)  calibrated +1.3 (size 2.1)  energy -2.4 -> +0.9
+  A321-232 departure             521  published -3.8 (size 4.4)  calibrated +0.1 (size 1.7)  energy -3.6 -> +0.3
+  A330-343 approach               40  published -4.1 (size 4.5)  calibrated -0.1 (size 2.0)  energy -3.6 -> +0.4
+  A350-941 approach               71  published -3.3 (size 3.6)  calibrated -0.2 (size 1.6)  energy -3.8 -> -0.7
+  A350-941 departure              36  published -1.8 (size 3.1)  calibrated +1.3 (size 2.0)  energy -2.3 -> +0.8
+  CL601 approach                1642  published -2.2 (size 2.8)  calibrated +1.1 (size 2.6)  energy -3.2 -> +0.1
+  CL601 departure                318  published +2.0 (size 2.2)  calibrated -0.6 (size 1.5)  energy +0.7 -> -1.9
+  CRJ9-ER approach                43  published +0.1 (size 1.1)  calibrated +1.5 (size 1.5)  energy -0.3 -> +1.1
+  EMB170 approach                850  published -1.7 (size 2.2)  calibrated +2.4 (size 2.7)  energy -2.5 -> +1.6
+  EMB170 departure               300  published -4.7 (size 5.0)  calibrated -1.2 (size 2.2)  energy -4.8 -> -1.3
+  EMB175 approach               2124  published -1.4 (size 2.0)  calibrated +1.4 (size 2.1)  energy -2.3 -> +0.5
+  EMB175 departure               787  published -4.2 (size 4.7)  calibrated -0.1 (size 1.7)  energy -4.6 -> -0.5

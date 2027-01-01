@@ -1,0 +1,106 @@
+12:51:26 ok CDG 2026-07-06 2026-07-16
+12:54:25 ok CDG 2026-01-01 2026-01-07
+12:56:17 ok CDG 2026-01-17 2026-01-20
+12:56:53 ok CDG 2026-02-11 2026-02-11
+12:57:31 ok CDG 2026-03-04 2026-03-04
+12:58:08 ok CDG 2026-03-11 2026-03-11
+12:58:48 ok CDG 2026-04-08 2026-04-08
+12:59:26 ok CDG 2026-04-15 2026-04-15
+13:00:03 ok CDG 2026-04-22 2026-04-22
+13:00:42 ok CDG 2026-05-13 2026-05-13
+13:01:21 ok CDG 2026-06-03 2026-06-03
+13:02:02 ok CDG 2026-08-05 2026-08-05
+13:02:44 ok CDG 2026-09-02 2026-09-02
+13:03:26 ok CDG 2026-09-24 2026-09-24
+13:04:08 ok CDG 2026-10-07 2026-10-07
+13:05:15 ok CDG 2026-10-14 2026-10-15
+13:05:59 ok CDG 2026-10-21 2026-10-21
+13:07:00 ok CDG 2026-11-17 2026-11-17
+LEARN DONE
+CDG 38 days Counter({'far': 36345, 'matched': 14944, 'unrecorded': 10056, 'not alone': 2233, 'masked': 900, 'down': 226, 'edge': 55, 'hour': 35})
+43094 passes well recorded Counter({('MSP', 'departure'): 16884, ('MSP', 'approach'): 12698, ('CDG', 'approach'): 6493, ('CDG', 'departure'): 6096, ('HND', 'approach'): 644, ('HND', 'departure'): 279})
+CDG approach 6493 peak -3.99 energy -3.89 distance 557
+CDG departure 6096 peak -4.02 energy -3.84 distance 1368
+HND approach 644 peak -3.59 energy -3.86 distance 722
+HND departure 279 peak -2.41 energy -3.68 distance 1061
+MSP approach 12698 peak -2.14 energy -2.07 distance 284
+MSP departure 16884 peak -3.20 energy -3.63 distance 712
+== a day out
+  none                           a pass 3.20  a part: middle 3.33 worst -5.8 
+  pooled, others 0               a pass 1.46  a part: middle 0.51 worst +2.6 
+  pooled, others the phase       a pass 1.46  a part: middle 0.51 worst +2.6 
+  by airport, others 0           a pass 1.49  a part: middle 0.56 worst +2.6 
+  by airport, others the phase   a pass 1.49  a part: middle 0.56 worst +2.6 
+== an airport out
+  none                           a pass 3.20  a part: middle 3.40 worst -4.0 {'CDG departure': -4.0, 'CDG approach': -4.0, 'HND departure': -2.4, 'HND approach': -3.6, 'MSP departure': -3.2, 'MSP approach': -2.1}
+  pooled, others 0               a pass 2.16  a part: middle 1.13 worst -1.8 {'CDG departure': -1.0, 'CDG approach': -1.8, 'HND departure': 0.5, 'HND approach': -1.5, 'MSP departure': -1.2, 'MSP approach': 0.0}
+  pooled, others the phase       a pass 1.83  a part: middle 0.91 worst +1.8 {'CDG departure': -0.4, 'CDG approach': -1.3, 'HND departure': 0.5, 'HND approach': -1.5, 'MSP departure': -0.1, 'MSP approach': 1.8}
+  by airport, others 0           a pass 2.15  a part: middle 1.06 worst -1.5 {'CDG departure': -1.0, 'CDG approach': -1.5, 'HND departure': -0.1, 'HND approach': -1.1, 'MSP departure': -1.1, 'MSP approach': 0.1}
+  by airport, others the phase   a pass 1.83  a part: middle 0.68 worst +1.9 {'CDG departure': -0.3, 'CDG approach': -1.0, 'HND departure': -0.1, 'HND approach': -1.1, 'MSP departure': -0.0, 'MSP approach': 1.9}
+== an aircraft out
+  none                           a pass 3.20  a part: middle 3.32 worst -6.4 
+  pooled, others 0               a pass 3.20  a part: middle 3.32 worst -6.4 
+  pooled, others the phase       a pass 1.69  a part: middle 0.82 worst +6.0 
+  by airport, others 0           a pass 3.20  a part: middle 3.32 worst -6.4 
+  by airport, others the phase   a pass 1.70  a part: middle 0.87 worst +6.2 
+aircraft phase n pooled by_airport | airports
+737800        approach    3474 -2.0 -2.9 | {'CDG': (295, -3.5), 'HND': (225, -3.7), 'MSP': (2954, -1.6)}
+A321-232      approach    1960 -2.5 -3.3 | {'CDG': (415, -3.8), 'HND': (47, -5.2), 'MSP': (1498, -2.0)}
+A320-211      approach    1748 -3.6 -3.7 | {'CDG': (1065, -3.9), 'HND': (28, -6.1), 'MSP': (655, -2.8)}
+737700        approach    1697 -4.2 -3.3 | {'CDG': (1218, -5.5), 'MSP': (479, -1.0)}
+CRJ9-ER       approach    1684 -1.4 -1.4 | {'MSP': (1684, -1.4)}
+EMB175        approach    1136 -2.8 -2.8 | {'MSP': (1136, -2.8)}
+CL601         approach    1078 -3.3 -3.3 | {'MSP': (1078, -3.3)}
+EMB190        approach     911 -4.7 -4.7 | {'CDG': (911, -4.7)}
+737500        approach     889 -2.9 -2.9 | {'MSP': (889, -2.9)}
+A350-941      approach     720 -3.1 -3.1 | {'CDG': (476, -3.2), 'HND': (52, -3.7), 'MSP': (192, -2.8)}
+A319-131      approach     698 -3.4 -3.8 | {'CDG': (259, -5.2), 'MSP': (439, -2.3)}
+7773ER        approach     567 -1.9 -2.1 | {'CDG': (540, -1.9), 'HND': (27, -2.9)}
+A330-301      approach     454 -3.8 -4.1 | {'CDG': (181, -4.9), 'MSP': (273, -3.3)}
+7878R         approach     358 -2.4 -2.7 | {'CDG': (259, -2.2), 'HND': (99, -3.3)}
+777200        approach     318 -4.9 -5.3 | {'CDG': (250, -4.7), 'HND': (43, -6.5), 'MSP': (25, -5.5)}
+757RR         approach     298 -1.5 -1.5 | {'MSP': (298, -1.5)}
+757300        approach     287 -4.2 -4.2 | {'MSP': (287, -4.2)}
+7378MAX       approach     284 -2.3 -2.4 | {'CDG': (38, -3.4), 'MSP': (246, -2.0)}
+A320-232      approach     282 -2.8 -2.5 | {'CDG': (212, -3.1), 'MSP': (70, -1.7)}
+767300        approach     277 -1.2 -1.2 | {'CDG': (49, -1.5), 'HND': (123, -1.3), 'MSP': (105, -0.8)}
+EMB170        approach     130 -4.2 -4.1 | {'CDG': (103, -4.4), 'MSP': (27, -2.8)}
+A300-622R     approach     110 -1.4 -1.4 | {'MSP': (110, -1.4)}
+717200        approach     102 -2.9 -2.9 | {'MSP': (102, -2.9)}
+A380-861      approach      84 -3.8 -3.8 | {'CDG': (84, -3.8)}
+A330-343      approach      80 -4.0 -4.0 | {'CDG': (80, -4.0)}
+EMB14L        approach      77 -3.2 -3.2 | {'MSP': (77, -3.2)}
+EMB145        approach      43 -3.6 -3.6 | {'MSP': (43, -3.6)}
+GV            approach      31 -1.2 -1.2 | {'MSP': (31, -1.2)}
+737400        approach      29 -5.4 -5.4 | {'CDG': (29, -5.4)}
+767400        approach      29 -5.0 -5.0 | {'CDG': (29, -5.0)}
+737800        departure   6829 -2.8 -2.1 | {'CDG': (337, -1.1), 'HND': (196, -2.3), 'MSP': (6296, -3.0)}
+A321-232      departure   3606 -4.0 -4.4 | {'CDG': (440, -4.3), 'HND': (21, -6.8), 'MSP': (3145, -4.0)}
+CRJ9-ER       departure   1756 -3.0 -3.0 | {'MSP': (1756, -3.0)}
+A320-211      departure   1717 -5.4 -5.4 | {'CDG': (1021, -5.7), 'MSP': (696, -5.0)}
+737700        departure   1257 -3.3 -3.4 | {'CDG': (897, -3.2), 'MSP': (360, -3.6)}
+EMB175        departure   1191 -4.1 -4.1 | {'MSP': (1191, -4.1)}
+7773ER        departure    825 -3.6 -3.6 | {'CDG': (825, -3.6)}
+EMB190        departure    713 -4.8 -4.8 | {'CDG': (713, -4.8)}
+A350-941      departure    702 -3.4 -3.7 | {'CDG': (459, -3.1), 'HND': (38, -3.3), 'MSP': (205, -4.3)}
+A319-131      departure    592 -4.7 -4.8 | {'CDG': (204, -5.2), 'MSP': (388, -4.4)}
+737500        departure    591 -0.5 -0.5 | {'MSP': (591, -0.5)}
+757RR         departure    570 -3.3 -3.3 | {'MSP': (570, -3.3)}
+757300        departure    562 -2.6 -2.6 | {'MSP': (562, -2.6)}
+A330-301      departure    449 -2.0 -2.1 | {'CDG': (187, -2.8), 'MSP': (262, -1.5)}
+CL601         departure    393 +2.6 +2.6 | {'MSP': (393, 2.6)}
+A320-232      departure    273 -5.5 -5.4 | {'CDG': (205, -5.3), 'MSP': (68, -5.5)}
+7878R         departure    262 -2.8 -2.7 | {'CDG': (238, -3.1), 'HND': (24, -1.3)}
+777200        departure    200 -5.6 -5.3 | {'CDG': (180, -5.8), 'MSP': (20, -3.0)}
+7378MAX       departure    186 -2.6 -2.6 | {'MSP': (186, -2.6)}
+767300        departure    137 +0.8 +0.9 | {'CDG': (85, 1.1), 'MSP': (52, 0.6)}
+EMB170        departure    105 -4.0 -4.2 | {'CDG': (81, -3.9), 'MSP': (24, -5.4)}
+A380-861      departure    101 -2.9 -2.9 | {'CDG': (101, -2.9)}
+A330-343      departure     54 -3.3 -3.3 | {'CDG': (54, -3.3)}
+A300-622R     departure     51 -4.3 -4.3 | {'MSP': (51, -4.3)}
+767400        departure     46 -6.4 -6.4 | {'CDG': (46, -6.4)}
+EMB14L        departure     35 -0.9 -0.9 | {'MSP': (35, -0.9)}
+717200        departure     33 -3.7 -3.7 | {'MSP': (33, -3.7)}
+737400        departure     23 -4.0 -4.0 | {'CDG': (23, -4.0)}
+
+[exited with code 0]

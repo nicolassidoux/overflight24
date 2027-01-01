@@ -1,0 +1,77 @@
+name: Release
+
+# Builds the programs to download, in a draft release that only the author sees. Started by hand, on `main`, by the skill
+# `release`. Nothing here publishes.
+on:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: checks
+    strategy:
+      matrix:
+        include:
+          # Not the latest: a program asks for a glibc as recent as that of the system where it was built.
+          - system: linux-x86_64
+            runs-on: ubuntu-22.04
+          # With the C library of Microsoft inside the program, since not every computer has it.
+          - system: windows-x86_64
+            runs-on: windows-latest
+            rustflags: -C target-feature=+crt-static
+    runs-on: ${{ matrix.runs-on }}
+    env:
+      RUSTFLAGS: ${{ matrix.rustflags }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Put in an archive, with the licences
+        run: python .github/package.py ${{ matrix.system }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.system }}
+          path: target/dist/
+          if-no-files-found: error
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Make the draft
+        run: |
+          tag="v$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml)"
+          if [ -n "$(git ls-remote origin "refs/tags/$tag")" ]; then
+            echo "::error::$tag is already published: a version is never replaced"
+            exit 1
+          fi
+          # The draft of an earlier run is replaced.
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release delete "$tag" --yes
+          fi
+          cd dist
+          sha256sum overflight-* > SHA256SUMS
+          cat SHA256SUMS
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "$tag" --notes "" overflight-* SHA256SUMS

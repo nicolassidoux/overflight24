@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git push --force origin mutation-baseline)",
+      "Bash(git push origin --delete WIP)"
+    ],
+    "ask": [
+      "Edit(/CLAUDE.md)",
+      "Edit(/Cargo.toml)",
+      "Bash(cargo add *)",
+      "Edit(/data/**)"
+    ]
+  },
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true
+  }
+}

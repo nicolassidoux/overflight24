@@ -1,0 +1,29 @@
+# Configuration of `cargo deny check`. Only what is set is written here; the rest is the default of the tool.
+
+[graph]
+# The checks of the project run with every feature on (`CLAUDE.md`, *Working*).
+all-features = true
+
+[advisories]
+# A vulnerability fails by default. These three fail too.
+yanked = "deny"
+unmaintained = "all"
+unsound = "all"
+
+[licenses]
+# The author's list: nothing is added to it, nor to the exceptions, to make a check pass.
+allow = ["MIT", "Apache-2.0", "Unicode-3.0"]
+# The boundaries of the time zones, accepted by the author.
+exceptions = [{ crate = "tzf-dist", allow = ["ODbL-1.0"] }]
+
+[bans]
+# Two versions of one crate are a warning, not a failure.
+multiple-versions = "warn"
+# A requirement of version `*` fails.
+wildcards = "deny"
+
+[sources]
+# crates.io only: no other registry, no git dependency.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

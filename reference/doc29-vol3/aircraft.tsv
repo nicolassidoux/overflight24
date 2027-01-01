@@ -1,0 +1,4 @@
+aircraft	engine_type	lateral_directivity	power_parameter
+JETF	Jet	Fuselage	Corrected_Net_Thrust_(lb)
+JETW	Jet	Wing	Corrected_Net_Thrust_(lb)
+PROP	Turboprop	Prop	Shaft_Horse_Power_(%)

@@ -1,0 +1,62 @@
+--- a/src/types.rs
++++ b/src/types.rs
+@@ -70,6 +70,10 @@
+ }
+ 
+ impl Registry {
++    pub fn designator(&self, address: u32) -> &str {
++        self.0.get(&address).map_or("", |(d, _)| d)
++    }
++
+     /// Brings together the aircraft database of OpenSky and the types the traces give; `sent` tells whether an
+     /// address sent a callsign.
+     pub fn read(
+--- a/src/compute.rs
++++ b/src/compute.rs
+@@ -166,7 +166,12 @@
+                     listener,
+                     pass,
+                     address: flight.address,
+-                    proxy: proxy.name.clone(),
++                    proxy: format!(
++                        "{}/{}/{}",
++                        registry.designator(flight.address),
++                        proxy.name,
++                        how_flown(&segments, pass.ms, to.at, fixed.terrain.ellipsoid[to.cell])
++                    ),
+                 }));
+         }
+         None
+@@ -290,3 +295,32 @@
+         rows,
+     );
+ }
++
++/// Speed (m/s), height over the point (m), distance beside it (m), rate of climb (m/s) and gain of speed (m/s, over 20 s), thrust (N), distance left (m).
++fn how_flown(segments: &[path::Segment], ms: i64, at: crate::grid::Point, ground: f64) -> String {
++    let near = |ms: i64| {
++        segments
++            .iter()
++            .min_by_key(|s| (s.places[0].ms - ms).abs())
++            .map(|s| (s.places[0], s.emissions[0]))
++    };
++    let (Some(now), Some(before), Some(after)) = (near(ms), near(ms - 10_000), near(ms + 10_000)) else {
++        return String::new();
++    };
++    let seconds = ((after.0.ms - before.0.ms) as f64 / 1000.0).max(1.0);
++    let left: f64 = segments
++        .iter()
++        .filter(|s| s.places[0].ms >= ms)
++        .map(|s| s.places[0].at.distance(s.places[1].at))
++        .sum();
++    format!(
++        "{:.1}/{:.0}/{:.0}/{:.2}/{:.2}/{:.0}/{:.0}",
++        now.1.speed,
++        now.0.altitude - ground,
++        now.0.at.distance(at),
++        (after.0.altitude - before.0.altitude) / seconds,
++        after.1.speed - before.1.speed,
++        now.1.level.thrust,
++        left
++    )
++}

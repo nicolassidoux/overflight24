@@ -1,0 +1,37 @@
+RULES, written before the result; SHA-256 38d508688c318c4d4374e9b3c4111c483959108d42c3c0d5566115b85d86e561
+
+A correction of the approaches by the speed. Written 2026-12-27 before any score was computed. Seen days only; the reserved days stay closed.
+Rows: approaches well recorded, with the speed over the ground at the peak: CDG (07-07 to 10, 01-05 to 07), MSP (07-10 to 14), ORD (07-20 21 27 28), ORY (07-07 to 10, 01-05 to 07); Lisbon (11-30) judged only.
+A  today's form: a value by ANP aircraft (mean of the airports' medians, weight up to 100 passes; 10 passes at least; else the median of the values).
+B  A fitted on gap - k log2(V/140 kt), plus k log2(V/140 kt); k one number for all, by least squares within station and type. Speed held between 110 and 200 kt.
+Gap: the energy, and the peak apart. Judged with the airport left out of both the values and k.
+Score: mean over the groups (station, ANP aircraft) of 20 passes or more of |median of what is left|, each airport weighing alike.
+Goes on to the reserved days only if B is under A by 0.3 dB or more (energy) and not worse on the peak. k by airport is told: beyond a factor 2 between them, it is not one number.
+
+RESULT, by speed.py
+
+12723 approaches {'CDG': 897, 'MSP': 3463, 'ORD': 6422, 'ORY': 1641, 'LIS': 300}
+
+ENERGY k by airport (dB for twice the speed): {'CDG': -9.2, 'MSP': -11.6, 'ORD': -7.7, 'ORY': -6.6} all -8.4
+    CDG: 95 %, the days of the stations drawn again: -11.2 to -9.1, 397 draws of 400 with a group large enough
+    MSP: 95 %, the days of the stations drawn again: -13.3 to -9.7, 400 draws of 400 with a group large enough
+    ORD: 95 %, the days of the stations drawn again: -10.6 to -6.9, 400 draws of 400 with a group large enough
+    ORY: 95 %, the days of the stations drawn again: -7.6 to -5.2, 400 draws of 400 with a group large enough
+  CDG left out:  A 1.62 (groups 11, median -1.7, a pass 1.89)   B 1.28 (groups 11, median -1.1, a pass 1.49)
+  MSP left out:  A 1.29 (groups 57, median +0.3, a pass 1.16)   B 1.16 (groups 57, median +0.3, a pass 0.99)
+  ORD left out:  A 1.37 (groups 106, median -0.1, a pass 1.55)   B 1.05 (groups 106, median -0.1, a pass 1.33)
+  ORY left out:  A 1.11 (groups 12, median +1.4, a pass 1.73)   B 1.42 (groups 12, median +1.0, a pass 1.35)
+  LIS left out:  A 1.64 (groups 5, median -2.0, a pass 2.29)   B 2.81 (groups 5, median -3.0, a pass 3.08)
+  SCORE  A 1.35  B 1.23  gain +0.12 dB
+
+PEAK k by airport (dB for twice the speed): {'CDG': -7.8, 'MSP': -9.9, 'ORD': -5.9, 'ORY': -6.1} all -7.0
+    CDG: 95 %, the days of the stations drawn again: -9.9 to -7.7, 397 draws of 400 with a group large enough
+    MSP: 95 %, the days of the stations drawn again: -11.3 to -8.2, 400 draws of 400 with a group large enough
+    ORD: 95 %, the days of the stations drawn again: -9.4 to -5.0, 400 draws of 400 with a group large enough
+    ORY: 95 %, the days of the stations drawn again: -7.4 to -4.7, 400 draws of 400 with a group large enough
+  CDG left out:  A 1.79 (groups 11, median -2.0, a pass 2.14)   B 1.45 (groups 11, median -1.4, a pass 1.73)
+  MSP left out:  A 1.73 (groups 57, median +0.2, a pass 1.53)   B 1.59 (groups 57, median +0.1, a pass 1.45)
+  ORD left out:  A 1.54 (groups 106, median +0.0, a pass 1.72)   B 1.28 (groups 106, median -0.0, a pass 1.55)
+  ORY left out:  A 1.17 (groups 12, median +1.5, a pass 1.85)   B 1.34 (groups 12, median +1.1, a pass 1.40)
+  LIS left out:  A 0.72 (groups 5, median -0.8, a pass 1.86)   B 1.41 (groups 5, median -1.9, a pass 2.28)
+  SCORE  A 1.56  B 1.42  gain +0.14 dB

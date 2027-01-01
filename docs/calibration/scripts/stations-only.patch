@@ -1,0 +1,21 @@
+--- a/src/compute.rs
++++ b/src/compute.rs
+@@ -164,7 +164,7 @@
+                     proxy: proxy.name.clone(),
+                 }));
+         }
+-        Some((aircraft, segments))
++        None
+     });
+     progress.end();
+     let maps = sets.maps(&exposure, fixed.grid.len());
+--- a/src/inputs.rs
++++ b/src/inputs.rs
+@@ -173,6 +173,7 @@
+     for day in period.days().chain([after]).filter(|day| *day < today) {
+         match kept_day(day, archives)? {
+             Some(files) => drop(found.insert(day, files)),
++            None if day == after => {}
+             None => drop(wanted.entry(day.date().year()).or_default().insert(day)),
+         }
+     }

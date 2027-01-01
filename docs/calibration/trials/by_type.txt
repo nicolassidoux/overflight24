@@ -1,0 +1,137 @@
+RULES, written before the result; SHA-256 91f3ae18508dac31fce6e21cd254f4bcb0e50a0c1fcdbbf55f122a881b1f5bfc
+
+Trial of a calibration by type. Written 2026-12-27 before any gap by type was read.
+Days: only those of the learning and of the two exams of the first calibration (all seen). Every other day with measures is RESERVED for a final exam:
+no event of it is read. Matching, groups well recorded, M28 left out, cut departures left out: as fit.py.
+Forms compared, value = opposite of the median gap, airports weighing alike beyond 100 passes:
+  AIRCRAFT  the value of the ANP aircraft, else the phase (today's form, fitted again on the same rows)
+  TYPE      the value of the type (100 passes, 5 days at least), else that of its ANP aircraft, else the phase
+The value is added to the certified correction. Other thresholds (30, 50, 200, 500 passes) are shown, not chosen on the score.
+Score: mean over the groups (airport, type, phase) of 20 passes or more of |median of what remains|. Rows left out: a day (folds of days); an airport.
+Verdict: TYPE is kept only if the score falls by 0.3 dB or more both with days left out and with an airport left out. Mixed ANP aircraft
+(two measured types or more) are also shown apart, for information. Types are compared with each other within one airport.
+
+RESULT, by by_type.py
+
+113321 passes well recorded {('CDG', 'approach'): 8659, ('CDG', 'departure'): 8346, ('HND', 'approach'): 642, ('HND', 'departure'): 179, ('MSP', 'approach'): 24629, ('MSP', 'departure'): 25068, ('ORD', 'approach'): 30945, ('ORD', 'departure'): 14853}
+== days left out (10 folds)
+  none       score 3.063 (206 groups)  mixed only 3.003 (107)  a pass 2.97
+  AIRCRAFT   score 0.759 (206 groups)  mixed only 0.892 (107)  a pass 1.65
+  TYPE 30    score 0.637 (206 groups)  mixed only 0.698 (107)  a pass 1.62
+  TYPE 50    score 0.640 (206 groups)  mixed only 0.705 (107)  a pass 1.62
+  TYPE 100   score 0.675 (206 groups)  mixed only 0.731 (107)  a pass 1.62
+  TYPE 200   score 0.687 (206 groups)  mixed only 0.754 (107)  a pass 1.62
+  TYPE 500   score 0.701 (206 groups)  mixed only 0.781 (107)  a pass 1.62
+== an airport left out
+  none       score 3.063 (206 groups)  mixed only 3.003 (107)  a pass 2.97
+  AIRCRAFT   score 1.244 (206 groups)  mixed only 1.169 (107)  a pass 1.85
+  TYPE 30    score 1.214 (206 groups)  mixed only 1.127 (107)  a pass 1.83
+  TYPE 50    score 1.214 (206 groups)  mixed only 1.127 (107)  a pass 1.83
+  TYPE 100   score 1.231 (206 groups)  mixed only 1.149 (107)  a pass 1.83
+  TYPE 200   score 1.233 (206 groups)  mixed only 1.153 (107)  a pass 1.83
+  TYPE 500   score 1.237 (206 groups)  mixed only 1.165 (107)  a pass 1.84
+== types of one ANP aircraft, at one airport (median gap, passes, days)
+  737700 approach MSP | BCS3 -1.4 (487, 41d)  B737 -0.5 (374, 41d)
+  737700 approach ORD | B737 -0.7 (540, 18d)  BCS3 -2.4 (373, 18d)
+  737700 departure MSP | BCS3 -4.1 (322, 41d)  B737 -2.8 (218, 36d)
+  737700 departure ORD | B737 -2.1 (315, 18d)  BCS3 -5.5 (36, 15d)
+  737800 approach MSP | B738 -1.3 (2846, 41d)  B739 -2.1 (2731, 41d)
+  737800 approach ORD | B738 -1.6 (4435, 18d)  B739 -2.0 (1786, 18d)
+  737800 departure MSP | B739 -3.3 (5172, 41d)  B738 -2.3 (2381, 39d)
+  737800 departure ORD | B738 -1.6 (3040, 18d)  B739 -2.4 (1236, 18d)
+  7378MAX approach MSP | B38M -2.2 (437, 41d)  B39M -3.3 (148, 35d)
+  7378MAX approach ORD | B38M -1.8 (1208, 18d)  B39M -2.1 (1009, 18d)
+  7378MAX departure MSP | B38M -2.5 (315, 38d)  B39M -3.1 (152, 37d)
+  7378MAX departure ORD | B38M -2.4 (315, 18d)  B39M -2.7 (306, 18d)
+  7773ER approach CDG | B77W -1.9 (611, 33d)  B77L -2.7 (102, 28d)
+  7773ER approach ORD | B77L -2.4 (766, 18d)  B77W -1.8 (280, 18d)
+  7773ER departure CDG | B77W -3.6 (1014, 33d)  B77L -1.2 (75, 29d)
+  7773ER departure ORD | B77L -0.9 (870, 18d)  B77W -2.9 (470, 18d)
+  7878R approach CDG | B789 -2.3 (233, 32d)  B788 -1.9 (110, 31d)
+  7878R approach HND | B789 -3.8 (53, 3d)  B788 -2.6 (45, 3d)
+  7878R approach ORD | B788 +0.0 (523, 18d)  B78X -2.6 (427, 18d)  B789 -1.2 (345, 18d)
+  7878R departure CDG | B789 -3.4 (242, 32d)  B788 -2.2 (101, 31d)
+  7878R departure ORD | B78X -2.7 (375, 18d)  B788 -0.8 (249, 18d)  B789 -2.1 (202, 18d)
+  A319-131 approach CDG | A319 -5.2 (215, 31d)  A318 -5.2 (125, 28d)
+  A319-131 departure CDG | A319 -5.4 (143, 34d)  A318 -6.5 (98, 30d)
+  A320-211 approach CDG | A320 -3.8 (1281, 32d)  A20N -6.2 (106, 30d)
+  A320-211 approach MSP | A320 -2.6 (1183, 41d)  A20N -3.4 (78, 33d)
+  A320-211 departure CDG | A320 -5.7 (1279, 34d)  A20N -5.1 (121, 31d)
+  A320-211 departure MSP | A320 -5.6 (2157, 41d)  A20N -4.9 (50, 26d)
+  A321-232 approach CDG | A321 -3.0 (320, 31d)  A21N -5.2 (215, 31d)
+  A321-232 approach MSP | A321 -2.0 (2070, 41d)  A21N -1.9 (548, 41d)
+  A321-232 approach ORD | A21N -2.1 (1871, 18d)  A321 -1.6 (1124, 18d)
+  A321-232 departure CDG | A321 -4.4 (456, 35d)  A21N -3.4 (166, 32d)
+  A321-232 departure MSP | A321 -3.8 (3826, 41d)  A21N -4.5 (485, 40d)
+  A321-232 departure ORD | A321 -2.9 (753, 18d)  A21N -4.7 (473, 18d)
+  A330-301 approach CDG | A332 -5.5 (182, 31d)  A333 -4.5 (71, 20d)
+  A330-301 approach MSP | A333 -3.3 (391, 41d)  A332 -2.9 (67, 22d)
+  A330-301 departure MSP | A333 -1.6 (343, 40d)  A332 -1.0 (66, 18d)
+  A330-343 approach CDG | A339 -2.6 (167, 30d)  A332 -4.2 (71, 23d)
+  A330-343 departure CDG | A339 -4.1 (58, 28d)  A332 -2.7 (33, 23d)
+  A350-941 approach ORD | A359 -2.8 (136, 18d)  A35K -4.7 (54, 15d)
+  CL601 approach MSP | CRJ7 -3.2 (1890, 41d)  CRJ2 -3.2 (46, 22d)  CL60 -2.2 (42, 20d)
+  CL601 approach ORD | CRJ7 -1.1 (2697, 18d)  CRJ2 -3.8 (1103, 18d)
+  CL601 departure ORD | CRJ7 +2.7 (1322, 18d)  CRJ2 -0.2 (31, 12d)
+== same type, airports
+  A20N A320-211 approach | CDG -6.2 (106)  MSP -3.4 (78)  ORD -3.2 (119)
+  A20N A320-211 departure | CDG -5.1 (121)  MSP -4.9 (50)
+  A21N A321-232 approach | CDG -5.2 (215)  HND -5.2 (45)  MSP -1.9 (548)  ORD -2.1 (1871)
+  A21N A321-232 departure | CDG -3.4 (166)  MSP -4.5 (485)  ORD -4.7 (473)
+  A306 A300-622R approach | MSP -0.8 (154)  ORD +0.1 (104)
+  A319 A319-131 approach | CDG -5.2 (215)  MSP -2.4 (836)  ORD -2.2 (1613)
+  A319 A319-131 departure | CDG -5.4 (143)  MSP -4.3 (632)  ORD -4.2 (526)
+  A320 A320-211 approach | CDG -3.8 (1281)  MSP -2.6 (1183)
+  A320 A320-211 departure | CDG -5.7 (1279)  MSP -5.6 (2157)
+  A320 A320-232 approach | CDG -3.0 (249)  MSP -2.1 (166)  ORD -1.3 (892)
+  A320 A320-232 departure | CDG -5.3 (239)  MSP -5.5 (122)  ORD -5.0 (263)
+  A321 A321-232 approach | CDG -3.0 (320)  MSP -2.0 (2070)  ORD -1.6 (1124)
+  A321 A321-232 departure | CDG -4.4 (456)  MSP -3.8 (3826)  ORD -2.9 (753)
+  A332 A330-301 approach | CDG -5.5 (182)  MSP -2.9 (67)
+  A332 A330-301 departure | CDG -2.8 (225)  MSP -1.0 (66)
+  A333 A330-301 approach | CDG -4.5 (71)  MSP -3.3 (391)  ORD -3.4 (67)
+  A333 A330-301 departure | MSP -1.6 (343)  ORD -1.1 (68)
+  A339 A330-343 approach | CDG -2.6 (167)  MSP -1.6 (353)
+  A339 A330-343 departure | CDG -4.1 (58)  MSP -3.1 (301)
+  A359 A350-941 approach | CDG -3.1 (603)  HND -3.4 (41)  MSP -2.8 (320)  ORD -2.8 (136)
+  A359 A350-941 departure | CDG -2.9 (613)  MSP -3.5 (297)  ORD -2.4 (36)
+  B38M 7378MAX approach | CDG -3.5 (47)  MSP -2.2 (437)  ORD -1.8 (1208)
+  B38M 7378MAX departure | MSP -2.5 (315)  ORD -2.4 (315)
+  B39M 7378MAX approach | MSP -3.3 (148)  ORD -2.1 (1009)
+  B39M 7378MAX departure | MSP -3.1 (152)  ORD -2.7 (306)
+  B712 717200 approach | MSP -3.1 (174)  ORD -3.0 (38)
+  B737 737700 approach | MSP -0.5 (374)  ORD -0.7 (540)
+  B737 737700 departure | MSP -2.8 (218)  ORD -2.1 (315)
+  B738 737800 approach | CDG -3.5 (354)  HND -3.7 (223)  MSP -1.3 (2846)  ORD -1.6 (4435)
+  B738 737800 departure | CDG -1.0 (421)  HND -2.5 (157)  MSP -2.3 (2381)  ORD -1.6 (3040)
+  B739 737800 approach | MSP -2.1 (2731)  ORD -2.0 (1786)
+  B739 737800 departure | MSP -3.3 (5172)  ORD -2.4 (1236)
+  B752 757RR approach | MSP -1.6 (570)  ORD -0.9 (179)
+  B752 757RR departure | MSP -3.4 (937)  ORD -2.3 (50)
+  B753 757300 approach | MSP -4.0 (1117)  ORD -3.7 (180)
+  B753 757300 departure | MSP -2.5 (917)  ORD -1.4 (132)
+  B763 767300 approach | CDG -1.7 (63)  HND -1.4 (122)  MSP -0.6 (167)  ORD -1.2 (451)
+  B763 767300 departure | CDG +0.6 (94)  MSP +0.5 (75)  ORD -1.2 (311)
+  B772 777200 approach | CDG -4.8 (330)  HND -6.5 (43)  MSP -4.7 (79)  ORD -4.2 (79)
+  B772 777200 departure | CDG -5.5 (279)  MSP -3.0 (32)  ORD -4.5 (74)
+  B77L 7773ER approach | CDG -2.7 (102)  ORD -2.4 (766)
+  B77L 7773ER departure | CDG -1.2 (75)  ORD -0.9 (870)
+  B77W 7773ER approach | CDG -1.9 (611)  ORD -1.8 (280)
+  B77W 7773ER departure | CDG -3.6 (1014)  ORD -2.9 (470)
+  B788 7878R approach | CDG -1.9 (110)  HND -2.6 (45)  ORD +0.0 (523)
+  B788 7878R departure | CDG -2.2 (101)  ORD -0.8 (249)
+  B789 7878R approach | CDG -2.3 (233)  HND -3.8 (53)  ORD -1.2 (345)
+  B789 7878R departure | CDG -3.4 (242)  ORD -2.1 (202)
+  BCS1 737500 approach | CDG -8.4 (63)  MSP -2.9 (1709)  ORD -4.8 (34)
+  BCS3 737700 approach | CDG -5.6 (1525)  MSP -1.4 (487)  ORD -2.4 (373)
+  BCS3 737700 departure | CDG -3.6 (1186)  MSP -4.1 (322)  ORD -5.5 (36)
+  CRJ2 CL601 approach | MSP -3.2 (46)  ORD -3.8 (1103)
+  CRJ7 CL601 approach | MSP -3.2 (1890)  ORD -1.1 (2697)
+  CRJ7 CL601 departure | MSP +2.7 (611)  ORD +2.7 (1322)
+  CRJ9 CRJ9-ER approach | MSP -1.4 (3083)  ORD -0.0 (81)
+  CRJ9 CRJ9-ER departure | MSP -3.0 (2690)  ORD -3.8 (39)
+  E145 EMB14L approach | MSP -4.8 (117)  ORD -7.2 (42)
+  E170 EMB170 approach | CDG -4.4 (158)  MSP -3.9 (66)  ORD -1.4 (1984)
+  E170 EMB170 departure | CDG -4.1 (156)  MSP -4.8 (34)  ORD -4.5 (603)
+  E75L EMB175 approach | MSP -2.8 (2050)  ORD -1.3 (5272)
+  E75L EMB175 departure | MSP -4.0 (1768)  ORD -4.2 (1604)

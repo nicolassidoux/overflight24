@@ -1,0 +1,33 @@
+RULES, written before the result; SHA-256 e16ae111c4e2f406fa1f86b671733904a5e3dd204d07d5f6887cb1f0a4b774f6
+
+Reality check at Schiphol: sensor 69609 of Sensor.Community (DNMS), 52.320, 4.858 (rounded to some 50 m), under the approach to runway 27. Written 2026-12-27 before any gap.
+Days: six of the busiest by the count of readings of 65 dB(A) or more, which favours the loud days a little: 03-11 07-02 07-27 10-08 10-10 12-11.
+A pass: nearer than 1 000 m, no other within 60 s louder than it less 10 dB. Measure, energy (the one that counts): the LAeq of each 10 s over 30 s on both sides of the sound of the
+nearest point, less the background (the median of 40 to 150 s away). Peak: the highest LA_max there (fast), shown only. Kept if that peak is 10 dB over the background.
+Approaches, some 230 m expected. America is -1.5 to -2.5 (energy, 150 to 300 m), Paris -3.9, Lisbon -4.8.
+Prediction if Europe stands apart: -3.5 or lower. If not: -2.5 or higher. Between: nothing concluded. One sensor of a citizen, never checked by us: under 2 dB nothing is concluded.
+
+RESULT, by amstelveen.py
+
+Counter({'kept': 1502, 'not alone': 9, 'no measure': 4, 'not heard': 2}) | clock moved 7 min: Counter({'kept': 1093, 'not heard': 409, 'not alone': 9, 'no measure': 6})
+approach        1495 dist  238 measured 69.8 bg 39 peak +7.6 ENERGY +14.2 [+12.9,+15.2] calibrated +17.4  late +5s
+  2026-03-11      64 dist  237 measured 60.8 bg 35 peak +17.6 ENERGY +22.8 [+22.8,+22.8] calibrated +25.9  late +7s
+  2026-07-02     213 dist  238 measured 73.0 bg 40 peak +4.1 ENERGY +11.3 [+11.3,+11.3] calibrated +14.1  late +5s
+  2026-07-27     192 dist  239 measured 69.3 bg 35 peak +8.2 ENERGY +14.0 [+14.0,+14.0] calibrated +17.2  late +4s
+  2026-10-08     308 dist  237 measured 70.1 bg 40 peak +7.2 ENERGY +13.1 [+13.1,+13.1] calibrated +16.5  late +6s
+  2026-10-10     333 dist  239 measured 70.9 bg 39 peak +7.2 ENERGY +13.7 [+13.7,+13.7] calibrated +17.1  late +5s
+  2026-12-11     385 dist  237 measured 68.5 bg 39 peak +8.9 ENERGY +15.6 [+15.6,+15.6] calibrated +19.0  late +5s
+  200-300 m     1476 dist  238 measured 69.9 bg 39 peak +7.6 ENERGY +14.2 [+12.9,+15.2] calibrated +17.4  late +5s
+  300-500 m       17 dist  318 measured 67.6 bg 39 peak +7.0 ENERGY +12.8 [+11.9,+19.5] calibrated +17.4  late +5s
+  B738           226 dist  236 measured 70.7 bg 39 peak +8.6 ENERGY +15.0 [+14.2,+16.3] calibrated +17.9  late +5s
+  A21N           169 dist  239 measured 68.8 bg 39 peak +8.2 ENERGY +14.6 [+13.8,+15.9] calibrated +17.9  late +5s
+  E295           144 dist  238 measured 67.4 bg 39 peak +7.1 ENERGY +13.4 [+12.8,+14.2] calibrated +16.6  late +5s
+  E190           143 dist  237 measured 69.9 bg 39 peak +6.8 ENERGY +14.4 [+12.8,+15.5] calibrated +19.1  late +6s
+  A20N           109 dist  238 measured 67.2 bg 40 peak +7.0 ENERGY +14.0 [+11.8,+15.1] calibrated +17.6  late +5s
+  E75L           101 dist  238 measured 69.3 bg 39 peak +7.2 ENERGY +13.7 [+12.2,+15.3] calibrated +16.5  late +5s
+  A320            68 dist  238 measured 70.4 bg 39 peak +6.3 ENERGY +14.3 [+11.9,+15.1] calibrated +17.3  late +5s
+  BCS3            55 dist  239 measured 67.0 bg 39 peak +9.6 ENERGY +15.8 [+15.4,+16.7] calibrated +19.1  late +6s
+  B77W            48 dist  242 measured 73.7 bg 39 peak +9.3 ENERGY +15.1 [+13.0,+15.8] calibrated +17.2  late +7s
+  A319            47 dist  237 measured 70.2 bg 39 peak +5.7 ENERGY +13.1 [+12.6,+13.7] calibrated +16.9  late +6s
+  B77L            35 dist  240 measured 74.1 bg 39 peak +7.6 ENERGY +13.6 [+12.1,+15.6] calibrated +15.7  late +6s
+  B737            34 dist  236 measured 70.4 bg 39 peak +9.3 ENERGY +16.0 [+14.1,+18.3] calibrated +19.3  late +5s

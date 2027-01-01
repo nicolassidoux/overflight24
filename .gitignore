@@ -1,0 +1,14 @@
+target/
+.idea/
+/data/
+# The comparisons with noise stations: they hold the measures of noise stations, under the terms of their networks
+/reports/
+/secrets/
+/config/
+__pycache__/
+/mutants.out*
+.mcp.json
+
+# The results of runs made at the author's request, outside git (the author, 2026-11-14).
+/artefacts/*
+!/artefacts/README.md

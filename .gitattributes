@@ -1,0 +1,7 @@
+# The texts end their lines the same on every computer: the page holds some of them as they are, and its bytes would differ.
+* text=auto eol=lf
+# The tables extracted from their sources, the same bytes on every computer; the description of the ANP data pins the
+# SHA-256 of each file.
+reference/** -text
+# The files of Leaflet, unchanged.
+src/page/leaflet/** -text

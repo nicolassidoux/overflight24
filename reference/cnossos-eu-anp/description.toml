@@ -1,0 +1,188 @@
+# The extraction of the ANP data of Directive (EU) 2015/996, Annex II, Appendix I, as amended by Delegated
+# Directive (EU) 2021/1226 (the sheet `cnossos-eu-anp`, item 4). Written by scripts/extract.py; do not edit.
+
+choices = [
+  "Tables I-1 to I-4 and I-6 to I-10, as amended in 2021, every amendment applied as the text writes it.",
+  "Table I-5, Default fixed points profiles, holds a copy of the rows of Table I-2 and no profile: not extracted.",
+  "Of a key held twice in a table as amended, the later row is kept and the earlier left out (each below).",
+  "The 737 MAX 8 is written 7378MAX, the identifier of Table I-2, where the amendment writes 737MAX8 in the rows it adds to Tables I-3 and I-4 (part 1): those of Table I-3 are, value for value, the approach steps of 7378MAX in the release 2.3 of EASA.",
+  "Table I-10 is printed twice in 2015, with the 11 bands of 50 Hz to 500 Hz, then with the 24 of 50 Hz to 10 kHz: the full printing is read, and the partial one is checked against it, cell for cell.",
+  "The four classes that the amendment adds to Table I-10 have the 11 bands of 50 Hz to 500 Hz only: the 13 others are written blank.",
+  "A flap setting that the text typesets as a number with a blank of thousands (1 500, in the departure steps of the A300-622R and the A310-304) is written without it (1500), as Table I-1 writes it.",
+  "A number is written with a decimal point, without a separator of thousands, with the minus -, and an exponent of the text written out in plain decimals; a blank cell is empty.",
+]
+
+[extraction]
+script = "scripts/extract.py"
+script_version = 2
+script_sha256 = "7799add51fbb82b654446b88c7aa5fa9f3e22a160e016f8b8b5ac5a8ee49b837"
+pdftotext = "26.01.0"
+
+[checker]
+script = "scripts/check.py"
+script_sha256 = "f43b521187d50b88d73de98c3dc89f21fc33c9764d3b3ffe9c0fe084354ad547"
+requirements = ["cffi==2.1.1", "charset-normalizer==3.5.2", "cryptography==50.0.2", "pdfminer.six==20260107", "pycparser==3.12"]
+
+[[texts]]
+role = "the directive"
+celex = "32015L0996"
+name = "CELEX_32015L0996_EN.pdf"
+sha256 = "5bb6885c5c64e83d28ef0ba048d00a677fca95db9c7bcae69aa54e581ac91ffd"
+pages = 823
+
+[[texts]]
+role = "the amendment"
+celex = "32021L1226"
+name = "CELEX_32021L1226_EN.pdf"
+sha256 = "3c8dbcd72e9b208f51b54835bf2a214867617cad203fa7944cd70bbecf9eb9c2"
+pages = 78
+
+[[corrigenda]]
+celex = "32015L0996R(01)"
+corrects = "corrects §2.1 to §2.5 and Appendix G of the directive, nothing of Appendix I"
+
+[[corrigenda]]
+celex = "32015L0996R(02)"
+corrects = "corrects the Danish text only"
+
+[table_i10]
+cells_compared_between_the_two_printings = 504
+classes_with_11_bands = ["139", "140", "239", "240"]
+
+[[files]]
+table = "I-1"
+name = "I-1_aerodynamic_coefficients.csv"
+sha256 = "13a60feef7f0cef2eef9fa186c734c434aacf1f84cac944ad1331e02cf9b9a0d"
+rows = 1065
+rows_2015 = 1003
+rows_replaced_2021 = 174
+rows_added_2021 = 250
+rows_inserted_2021 = 0
+rows_renamed_737MAX8 = 0
+flap_settings_typeset_as_numbers = 0
+keys_held_twice = 14
+keys_left_out = [["7378MAX", "A", "A_00"], ["7378MAX", "A", "A_01"], ["7378MAX", "A", "A_05"], ["7378MAX", "A", "A_15"], ["7378MAX", "D", "D_00"], ["7378MAX", "D", "D_01"], ["7378MAX", "D", "D_05"], ["A350-941", "A", "A_1_U"], ["A350-941", "A", "A_2_D"], ["A350-941", "A", "A_2_U"], ["A350-941", "A", "A_3_D"], ["A350-941", "A", "A_FULL_D"], ["A350-941", "A", "A_ZERO"], ["A350-941", "D", "D_ZERO"]]
+notes = ["the row named by the amendment, F10062 A D-42 0 0 0,4731 0,1565, is in the text of 2015 as F10062 A D-42 (blank) (blank) 0.4731 0.1565"]
+
+[[files]]
+table = "I-2"
+name = "I-2_aircraft.csv"
+sha256 = "5ba0375c222de25cdf722c4c044cb6164a4ca5a51c61d2828aff0fde54b55d27"
+rows = 153
+rows_2015 = 150
+rows_replaced_2021 = 2
+rows_added_2021 = 3
+rows_inserted_2021 = 0
+rows_renamed_737MAX8 = 0
+flap_settings_typeset_as_numbers = 0
+keys_held_twice = 0
+keys_left_out = []
+notes = ["2 rows replaced in place"]
+
+[[files]]
+table = "I-3"
+name = "I-3_approach_steps.csv"
+sha256 = "324cf73466e7fc37ca3aa519755f83c92f87df1f7f89b81b3b6aa0655d3678a5"
+rows = 1051
+rows_2015 = 1000
+rows_replaced_2021 = 0
+rows_added_2021 = 51
+rows_inserted_2021 = 0
+rows_renamed_737MAX8 = 9
+flap_settings_typeset_as_numbers = 0
+keys_held_twice = 0
+keys_left_out = []
+notes = []
+
+[[files]]
+table = "I-4"
+name = "I-4_departure_steps.csv"
+sha256 = "88e615892953a3300237902c42ca3f437c4b95a9ad3d88098cc01e3a095209d5"
+rows = 9342
+rows_2015_part_1 = 2489
+rows_2015_part_2 = 2519
+rows_2015_part_3 = 2491
+rows_2015_part_4 = 1429
+rows_replaced_2021 = 0
+rows_added_2021 = 612
+rows_inserted_2021 = 0
+rows_renamed_737MAX8 = 189
+flap_settings_typeset_as_numbers = 120
+keys_held_twice = 198
+keys_left_out = [["A350-941", "DEFAULT", "1", "1"], ["A350-941", "DEFAULT", "1", "2"], ["A350-941", "DEFAULT", "1", "3"], ["A350-941", "DEFAULT", "1", "4"], ["A350-941", "DEFAULT", "1", "5"], ["A350-941", "DEFAULT", "1", "6"], ["A350-941", "DEFAULT", "1", "7"], ["A350-941", "DEFAULT", "2", "1"], ["A350-941", "DEFAULT", "2", "2"], ["A350-941", "DEFAULT", "2", "3"], ["A350-941", "DEFAULT", "2", "4"], ["A350-941", "DEFAULT", "2", "5"], ["A350-941", "DEFAULT", "2", "6"], ["A350-941", "DEFAULT", "2", "7"], ["A350-941", "DEFAULT", "3", "1"], ["A350-941", "DEFAULT", "3", "2"], ["A350-941", "DEFAULT", "3", "3"], ["A350-941", "DEFAULT", "3", "4"], ["A350-941", "DEFAULT", "3", "5"], ["A350-941", "DEFAULT", "3", "6"], ["A350-941", "DEFAULT", "3", "7"], ["A350-941", "DEFAULT", "4", "1"], ["A350-941", "DEFAULT", "4", "2"], ["A350-941", "DEFAULT", "4", "3"], ["A350-941", "DEFAULT", "4", "4"], ["A350-941", "DEFAULT", "4", "5"], ["A350-941", "DEFAULT", "4", "6"], ["A350-941", "DEFAULT", "4", "7"], ["A350-941", "DEFAULT", "5", "1"], ["A350-941", "DEFAULT", "5", "2"], ["A350-941", "DEFAULT", "5", "3"], ["A350-941", "DEFAULT", "5", "4"], ["A350-941", "DEFAULT", "5", "5"], ["A350-941", "DEFAULT", "5", "6"], ["A350-941", "DEFAULT", "5", "7"], ["A350-941", "DEFAULT", "6", "1"], ["A350-941", "DEFAULT", "6", "2"], ["A350-941", "DEFAULT", "6", "3"], ["A350-941", "DEFAULT", "6", "4"], ["A350-941", "DEFAULT", "6", "5"], ["A350-941", "DEFAULT", "6", "6"], ["A350-941", "DEFAULT", "6", "7"], ["A350-941", "DEFAULT", "7", "1"], ["A350-941", "DEFAULT", "7", "2"], ["A350-941", "DEFAULT", "7", "3"], ["A350-941", "DEFAULT", "7", "4"], ["A350-941", "DEFAULT", "7", "5"], ["A350-941", "DEFAULT", "7", "6"], ["A350-941", "DEFAULT", "7", "7"], ["A350-941", "DEFAULT", "8", "1"], ["A350-941", "DEFAULT", "8", "2"], ["A350-941", "DEFAULT", "8", "3"], ["A350-941", "DEFAULT", "8", "4"], ["A350-941", "DEFAULT", "8", "5"], ["A350-941", "DEFAULT", "8", "6"], ["A350-941", "DEFAULT", "8", "7"], ["A350-941", "DEFAULT", "M", "1"], ["A350-941", "DEFAULT", "M", "2"], ["A350-941", "DEFAULT", "M", "3"], ["A350-941", "DEFAULT", "M", "4"], ["A350-941", "DEFAULT", "M", "5"], ["A350-941", "DEFAULT", "M", "6"], ["A350-941", "DEFAULT", "M", "7"], ["A350-941", "ICAO_A", "1", "1"], ["A350-941", "ICAO_A", "1", "2"], ["A350-941", "ICAO_A", "1", "3"], ["A350-941", "ICAO_A", "1", "4"], ["A350-941", "ICAO_A", "1", "5"], ["A350-941", "ICAO_A", "1", "6"], ["A350-941", "ICAO_A", "1", "7"], ["A350-941", "ICAO_A", "1", "8"], ["A350-941", "ICAO_A", "2", "1"], ["A350-941", "ICAO_A", "2", "2"], ["A350-941", "ICAO_A", "2", "3"], ["A350-941", "ICAO_A", "2", "4"], ["A350-941", "ICAO_A", "2", "5"], ["A350-941", "ICAO_A", "2", "6"], ["A350-941", "ICAO_A", "2", "7"], ["A350-941", "ICAO_A", "2", "8"], ["A350-941", "ICAO_A", "3", "1"], ["A350-941", "ICAO_A", "3", "2"], ["A350-941", "ICAO_A", "3", "3"], ["A350-941", "ICAO_A", "3", "4"], ["A350-941", "ICAO_A", "3", "5"], ["A350-941", "ICAO_A", "3", "6"], ["A350-941", "ICAO_A", "3", "7"], ["A350-941", "ICAO_A", "3", "8"], ["A350-941", "ICAO_A", "4", "1"], ["A350-941", "ICAO_A", "4", "2"], ["A350-941", "ICAO_A", "4", "3"], ["A350-941", "ICAO_A", "4", "4"], ["A350-941", "ICAO_A", "4", "5"], ["A350-941", "ICAO_A", "4", "6"], ["A350-941", "ICAO_A", "4", "7"], ["A350-941", "ICAO_A", "4", "8"], ["A350-941", "ICAO_A", "5", "1"], ["A350-941", "ICAO_A", "5", "2"], ["A350-941", "ICAO_A", "5", "3"], ["A350-941", "ICAO_A", "5", "4"], ["A350-941", "ICAO_A", "5", "5"], ["A350-941", "ICAO_A", "5", "6"], ["A350-941", "ICAO_A", "5", "7"], ["A350-941", "ICAO_A", "5", "8"], ["A350-941", "ICAO_A", "6", "1"], ["A350-941", "ICAO_A", "6", "2"], ["A350-941", "ICAO_A", "6", "3"], ["A350-941", "ICAO_A", "6", "4"], ["A350-941", "ICAO_A", "6", "5"], ["A350-941", "ICAO_A", "6", "6"], ["A350-941", "ICAO_A", "6", "7"], ["A350-941", "ICAO_A", "6", "8"], ["A350-941", "ICAO_A", "7", "1"], ["A350-941", "ICAO_A", "7", "2"], ["A350-941", "ICAO_A", "7", "3"], ["A350-941", "ICAO_A", "7", "4"], ["A350-941", "ICAO_A", "7", "5"], ["A350-941", "ICAO_A", "7", "6"], ["A350-941", "ICAO_A", "7", "7"], ["A350-941", "ICAO_A", "7", "8"], ["A350-941", "ICAO_A", "8", "1"], ["A350-941", "ICAO_A", "8", "2"], ["A350-941", "ICAO_A", "8", "3"], ["A350-941", "ICAO_A", "8", "4"], ["A350-941", "ICAO_A", "8", "5"], ["A350-941", "ICAO_A", "8", "6"], ["A350-941", "ICAO_A", "8", "7"], ["A350-941", "ICAO_A", "8", "8"], ["A350-941", "ICAO_A", "M", "1"], ["A350-941", "ICAO_A", "M", "2"], ["A350-941", "ICAO_A", "M", "3"], ["A350-941", "ICAO_A", "M", "4"], ["A350-941", "ICAO_A", "M", "5"], ["A350-941", "ICAO_A", "M", "6"], ["A350-941", "ICAO_A", "M", "7"], ["A350-941", "ICAO_A", "M", "8"], ["A350-941", "ICAO_B", "1", "1"], ["A350-941", "ICAO_B", "1", "2"], ["A350-941", "ICAO_B", "1", "3"], ["A350-941", "ICAO_B", "1", "4"], ["A350-941", "ICAO_B", "1", "5"], ["A350-941", "ICAO_B", "1", "6"], ["A350-941", "ICAO_B", "1", "7"], ["A350-941", "ICAO_B", "2", "1"], ["A350-941", "ICAO_B", "2", "2"], ["A350-941", "ICAO_B", "2", "3"], ["A350-941", "ICAO_B", "2", "4"], ["A350-941", "ICAO_B", "2", "5"], ["A350-941", "ICAO_B", "2", "6"], ["A350-941", "ICAO_B", "2", "7"], ["A350-941", "ICAO_B", "3", "1"], ["A350-941", "ICAO_B", "3", "2"], ["A350-941", "ICAO_B", "3", "3"], ["A350-941", "ICAO_B", "3", "4"], ["A350-941", "ICAO_B", "3", "5"], ["A350-941", "ICAO_B", "3", "6"], ["A350-941", "ICAO_B", "3", "7"], ["A350-941", "ICAO_B", "4", "1"], ["A350-941", "ICAO_B", "4", "2"], ["A350-941", "ICAO_B", "4", "3"], ["A350-941", "ICAO_B", "4", "4"], ["A350-941", "ICAO_B", "4", "5"], ["A350-941", "ICAO_B", "4", "6"], ["A350-941", "ICAO_B", "4", "7"], ["A350-941", "ICAO_B", "5", "1"], ["A350-941", "ICAO_B", "5", "2"], ["A350-941", "ICAO_B", "5", "3"], ["A350-941", "ICAO_B", "5", "4"], ["A350-941", "ICAO_B", "5", "5"], ["A350-941", "ICAO_B", "5", "6"], ["A350-941", "ICAO_B", "5", "7"], ["A350-941", "ICAO_B", "6", "1"], ["A350-941", "ICAO_B", "6", "2"], ["A350-941", "ICAO_B", "6", "3"], ["A350-941", "ICAO_B", "6", "4"], ["A350-941", "ICAO_B", "6", "5"], ["A350-941", "ICAO_B", "6", "6"], ["A350-941", "ICAO_B", "6", "7"], ["A350-941", "ICAO_B", "7", "1"], ["A350-941", "ICAO_B", "7", "2"], ["A350-941", "ICAO_B", "7", "3"], ["A350-941", "ICAO_B", "7", "4"], ["A350-941", "ICAO_B", "7", "5"], ["A350-941", "ICAO_B", "7", "6"], ["A350-941", "ICAO_B", "7", "7"], ["A350-941", "ICAO_B", "8", "1"], ["A350-941", "ICAO_B", "8", "2"], ["A350-941", "ICAO_B", "8", "3"], ["A350-941", "ICAO_B", "8", "4"], ["A350-941", "ICAO_B", "8", "5"], ["A350-941", "ICAO_B", "8", "6"], ["A350-941", "ICAO_B", "8", "7"], ["A350-941", "ICAO_B", "M", "1"], ["A350-941", "ICAO_B", "M", "2"], ["A350-941", "ICAO_B", "M", "3"], ["A350-941", "ICAO_B", "M", "4"], ["A350-941", "ICAO_B", "M", "5"], ["A350-941", "ICAO_B", "M", "6"], ["A350-941", "ICAO_B", "M", "7"]]
+notes = []
+
+[[files]]
+table = "I-6"
+name = "I-6_weights.csv"
+sha256 = "1599033aed5618416b38f6f14f75acdae0e51bd3fcb039f022c79414a808e5c2"
+rows = 628
+rows_2015 = 609
+rows_replaced_2021 = 0
+rows_added_2021 = 19
+rows_inserted_2021 = 0
+rows_renamed_737MAX8 = 0
+flap_settings_typeset_as_numbers = 0
+keys_held_twice = 0
+keys_left_out = []
+notes = []
+
+[[files]]
+table = "I-7"
+name = "I-7_jet_coefficients.csv"
+sha256 = "b669e5690ada66e2be45196f757ff66e3a9b21e3ae06332a9ae6942f4ddd522e"
+rows = 464
+rows_2015 = 450
+rows_replaced_2021 = 0
+rows_added_2021 = 0
+rows_inserted_2021 = 14
+rows_renamed_737MAX8 = 0
+flap_settings_typeset_as_numbers = 0
+keys_held_twice = 0
+keys_left_out = []
+notes = []
+
+[[files]]
+table = "I-8"
+name = "I-8_propeller_coefficients.csv"
+sha256 = "bbafb6b24b4798436e72c5048ef42224678f570dd9b80316e3129fcf8df48a45"
+rows = 34
+rows_2015 = 34
+rows_replaced_2021 = 0
+rows_added_2021 = 0
+rows_inserted_2021 = 0
+rows_renamed_737MAX8 = 0
+flap_settings_typeset_as_numbers = 0
+keys_held_twice = 0
+keys_left_out = []
+notes = []
+
+[[files]]
+table = "I-9"
+name = "I-9_npd.csv"
+sha256 = "c91cc1d4e3ebdddc2e88f113e603844f4e3743f71bd08db6fc2e0c838fdb818c"
+rows = 1380
+rows_2015 = 1322
+rows_replaced_2021 = 0
+rows_added_2021 = 58
+rows_inserted_2021 = 0
+rows_renamed_737MAX8 = 0
+flap_settings_typeset_as_numbers = 0
+keys_held_twice = 0
+keys_left_out = []
+notes = []
+
+[[files]]
+table = "I-10"
+name = "I-10_spectral_classes.csv"
+sha256 = "6ddd31cfae62a23111e2a081df23fbf5a1d6526ac23b217b23857c5a73aa8602"
+rows = 40
+rows_2015 = 36
+rows_replaced_2021 = 0
+rows_added_2021 = 2
+rows_inserted_2021 = 2
+rows_renamed_737MAX8 = 0
+flap_settings_typeset_as_numbers = 0
+keys_held_twice = 0
+keys_left_out = []
+notes = []
