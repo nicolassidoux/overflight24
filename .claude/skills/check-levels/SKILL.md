@@ -18,6 +18,14 @@ shuf -n 1 -e CDG ORY MSP ORD HND LIS
 For another airport, look for a network that gives its events one by one, or its levels second by second, and tell the author what
 it would take: a reader in `stations.py`, and the terms of the network. Munich publishes totals only: it cannot be compared so.
 
+**Brussels (`BRU`) is a candidate**, seen on 2027-01-01, without a reader yet. Brussels Environment gives the passes of aircraft one
+by one, without an account, on [noisemonitoring.brussels](https://noisemonitoring.brussels) (menu "Stations Avions"): the station,
+the instant of the peak to the second, its LAmax; with a CSV export, not tried. 2024-07-16 and 2025-07-15 are there. To settle first:
+
+- the SEL is nearly always empty (1 pass of 75 had one, at the only station looked at): without it, only the peak can be compared;
+- the terms of the network, not found;
+- the places of the stations, and how the passes are told from the other sounds.
+
 ## The rules
 
 - **The expectation is written first**: before any gap is read, write in the notes what should come out, and what would prove it
