@@ -96,13 +96,13 @@ Careful, this is going to get technical, but it matters: this map shows the area
 - The **Lden** (*day-evening-night*) sums up all the noise of a year in a single figure. It is an average in which the aircraft
   of the evening count as if they were 5 dB louder, and those of the night 10 dB louder, because they disturb more.
 
-Notice that this indicator no longer tries to represent a "neutral" physical reality, but truly an "annoyance", since people are
-deemed more likely to be disturbed at certain hours of the day (and all the more so of the night). But that is already taking a
-side, as it is every time one moves away from a purely physical model. The 10 dB of the night first came from
-[the intuition of American experts](https://eprintspublications.npl.co.uk/819/1/cmam4.pdf), from the 1950s to the 1970s;
-[a study around Amsterdam](https://doi.org/10.1121/1.429396) rather proved them right, in 2000. As for the 5 dB of the evening,
-Europe itself
-[acknowledged in 2002](https://www.bruitparif.fr/elements%20communs/2002-02-20%20-%20Position%20paper%20on%20dose%20response%20relationships%20between%20transportation%20noise%20and%20annoyance%20-%20European%20Commission.pdf)
+Notice that this indicator no longer describes a "neutral" physical reality, but an annoyance: people are deemed more likely to
+be disturbed at certain hours of the day (and all the more so of the night). But that is already taking a side, as it is every
+time one moves away from a purely physical model. The 10 dB of the night first came from [the intuition of American
+experts](https://eprintspublications.npl.co.uk/819/1/cmam4.pdf), from the 1950s to the 1970s; [a study around
+Amsterdam](https://doi.org/10.1121/1.429396) rather proved them right, in 2000. As for the 5 dB of the evening, Europe itself
+[acknowledged in
+2002](https://www.bruitparif.fr/elements%20communs/2002-02-20%20-%20Position%20paper%20on%20dose%20response%20relationships%20between%20transportation%20noise%20and%20annoyance%20-%20European%20Commission.pdf)
 that the data did not allow a conclusion. And the hours change from one country to another: on this map the night begins at
 22:00, in our tool at 23:00. There is a good reason for all this vagueness, which we will come back to.
 
@@ -129,9 +129,9 @@ Organization.
 
 So why 55 dB? Because (once again, in my opinion) it is very hard for anyone to deny how unpleasant the aircraft noise hiding
 behind that figure is. Below it, apparently, things are less clear (well, not quite: since 2018 the WHO has
-[recommended](https://www.who.int/europe/publications/i/item/9789289053563) staying below 45 dB, but apparently, here in Europe, we
-did not get the memo, even though it was written by the WHO's own European office). And since they are less clear, the simplest
-thing is for them not to appear at all. The same probably goes for the penalties of the Lden.
+[recommended](https://www.who.int/europe/publications/i/item/9789289053563) staying below 45 dB, but it seems that, here in
+Europe, we did not get the memo, even though it was written by the WHO's own European office). And since they are less clear,
+the simplest way to deal with the problem is for it not to appear at all.
 
 In any case, the aircraft flying over my head are not on the map: they do not exist, so all is well.
 
@@ -160,13 +160,12 @@ education.
 
 It is about letting citizens decide with full knowledge of the facts. Information must circulate.
 
-I am not saying that everything should be published without any discernment, but if the information does not harm the common good,
-then yes, the data must be available. Nor am I saying that everything should be published mindlessly: a publication can perfectly
-well come with warnings, disclaimers, notices, etc. In truth, a publication is rarely neutral. For example, I chose a gradient
-from green at 30 dBA to red at 45 dBA, then from red to purple above. This choice is *not* neutral, and it can influence the
-reader. That is why there is [a key to the colours](COLOURS.md). There are probably other
-choices, some of them entirely unconscious, that could influence how the data are read: there is no escaping it. I am not even
-sure that Claude itself escaped it ;)
+I am not saying that everything should be published without discernment, but if the information does not harm the common good,
+then yes, the data must be available, if need be with warnings, disclaimers, notices, etc. In truth, a publication is rarely
+neutral. For example, I chose a gradient from green at 30 dBA to red at 45 dBA, then from red to purple above. This choice is
+*not* neutral, and it can influence the reader. That is why there is [a key to the colours](COLOURS.md). There are probably
+other choices, some of them entirely unconscious, that could influence how the data are read: there is no escaping it. I am not
+even sure that Claude itself escaped it ;)
 
 This is why I wanted this project: so that anyone with a computer and a little patience can make their own map, as they wish,
 when they wish.
@@ -182,8 +181,8 @@ was never the point anyway.
 
 ## So, with such a tool, would I have signed?
 
-First I would have had to know that it existed, but supposing I did, well... Well, I would have been very careful, and I would
-have wanted to see what a noisy day looks like. And that is just what it can show: one map for each direction of the runways, and
+First I would have had to know that it existed, but supposing I did, well... I would have been very careful, and I would have
+wanted to see what a noisy day looks like. And that is just what it can show: one map for each direction of the runways, and
 even a map of a single day. I would have seen at a glance what my afternoon with a book could not show me.
 
 And most probably, I would not have signed :)
@@ -210,15 +209,16 @@ to put in place automated ways to check what this tool produces. More precisely,
 best when you help them to "close the loop", that is, when they can check and judge their own results themselves, and iterate on
 them again and again. I applied that principle here, and the result seems plausible.
 
-I am not the only one to have had this idea, by the way. After my misadventure, I wanted to see whether there were other,
-unofficial maps that could have warned me. There were indeed one or two, but nothing really useful or reliable. Today, the same
-search brings up many new sites that offer more or less the same thing as this repo. Most of them are commercial, or at least
-have a commercial idea at the back of their mind. Evidently, the people behind them think it is worth the investment (if only to
-rent the infrastructure of the front end). I tend to think that they are miscalculating: AI has dramatically raised the
-threshold above which something can be monetised, and that threshold is moving higher and higher, faster and faster. The mere
-existence of this repo is further evidence of that. Anyone with basic knowledge can generate their own custom map, and if you do
-not agree with my choices, well, ask Claude to clone or even fork the repo, and to make the changes you want. Why should you
-have to *put up with* choices made by others?
+I am not the only one to have had the idea for this application, by the way. After my misadventure, I wanted to see whether
+there were other, unofficial maps that could have warned me. There were indeed one or two, but nothing really useful or
+reliable. Today, the same search brings up many new sites that offer more or less the same thing as this repo. Most of them are
+commercial, or at least have a commercial idea at the back of their mind. Evidently, the people behind them think it is worth
+the investment (if only to rent the infrastructure of the front end). I tend to think that they are miscalculating: AI has
+dramatically raised the threshold above which something can be monetised, and that threshold is moving higher and higher, faster
+and faster. The mere existence of this repo is further evidence of that. Anyone with basic knowledge can generate their own
+custom map, and if you do not agree with my choices, well, ask Claude to clone or even fork the repo, and to make the changes
+you want. Why should you have to *put up with* choices made by others, and *pay* for that on top of it, when you could simply
+*generate* your own?
 
 What does this mean for the future? Hard to say! As we have seen, the *implementation* (i.e. the code) is now becoming much
 cheaper, so it is reasonable to imagine that the "value" will shift, not so much to the method (an isolated individual, helped
@@ -226,11 +226,15 @@ by AI, will always be able to build convincing physical models) as to the data, 
 initiative like [adsb.lol](https://www.adsb.lol) is truly of public benefit (thanks, guys).
 
 I imagine that the industry, which until recently held monopolies on data and expertise, is not so happy to lose them one by
-one. How could it react? Some data are published for the sake of transparency: I am thinking, for example, of the noise measured
-by the stations around airports. In Germany, [the law](https://www.gesetze-im-internet.de/luftvg/__19a.html) does require the
-results to be published regularly, but nothing in it seems to oblige the airports to offer a portal with time-stamped data, fine
-enough to be interesting: a simple monthly PDF of aggregated figures might do. And yet some airports do offer one,
-[Frankfurt](https://franom.fraport.de/franom.php?lang=en) for example, probably as a sign of goodwill. In practice, that
-transparency is hard to make use of without the proper tools, which are not provided with this avalanche of data, and so it
-comes with little liability. What if that changes? I would not be surprised if those who hold the data became less inclined to
-open them. Unless citizens keep their eyes open ;)
+one. How could it react? Some data must be disclosed by law. There, short of intense lobbying (which is a real risk!), the
+sector will have to comply.
+
+But the way it complies may change. In Germany, for example, [the law](https://www.gesetze-im-internet.de/luftvg/__19a.html)
+does require the noise measured around airports to be published regularly, but nothing in it seems to oblige the airports to
+offer a portal with time-stamped data, fine enough to be interesting: a simple monthly PDF of aggregated figures might do. And
+yet some airports do offer one, [Frankfurt](https://franom.fraport.de/franom.php?lang=en) for example, probably as a sign of
+goodwill and transparency. In practice, that avalanche of data is hard to use without the proper tools, which are not provided,
+so publishing it is fairly harmless for them. But what if any random guy can now make those figures talk, with the help of AI?
+The data suddenly become a liability, and I would not be surprised if those who hold them became less inclined to open them.
+
+Unless citizens keep their eyes open, and make sure that enough data, of good quality, keep being published ;)
