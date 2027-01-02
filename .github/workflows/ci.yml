@@ -1,10 +1,12 @@
 name: CI
 
 # Every push on `main` is checked, on Linux and on Windows, and every release before it is built (`release.yml`). A run can
-# also be started by hand from the Actions tab.
+# also be started by hand from the Actions tab. A push of documents only is not checked: neither
+# the program nor its tests read them.
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
   workflow_dispatch:
   workflow_call:
 
